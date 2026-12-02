@@ -52,17 +52,19 @@ Final Video → YouTube Shorts Upload
 │               ├── SettingsScreen.kt
 │               └── CreateVideoScreen.kt
 ├── backend/
-│   └── main.py
+│   ├── main.py
+│   ├── gemini_video.py
+│   └── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
 ## Status
-Core Android structure + backend skeleton added. Auto-update ready.
+Gemini Omni video generation integrated in backend. Core structure ready.
 
 ## Next Steps
-1. Gemini Omni integration in backend
-2. YouTube OAuth + upload
+1. YouTube OAuth + upload
+2. Connect Android app to backend
 3. Complete UI flow
 4. Build & Release APK
 
