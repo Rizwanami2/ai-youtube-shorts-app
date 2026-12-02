@@ -1,22 +1,29 @@
 # Android
 *.iml
-.gradle
-/local.properties
-/.idea
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.gradle/
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
 local.properties
+/.idea/
+/android/.idea/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
 
 # Backend
 __pycache__/
 *.py[cod]
+*$py.class
 .env
 venv/
 .venv/
 
-# APK
-*.apk
-*.aab
+# OS
+.DS_Store
+Thumbs.db
