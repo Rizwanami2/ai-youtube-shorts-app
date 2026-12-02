@@ -5,68 +5,53 @@ Android app for auto-generating AI videos using Google Gemini Omni (image-to-vid
 **Completely online / cloud-based.**
 
 ## Features
-- AI video generation with **Gemini Omni 1.2 Flash** (image-to-video + audio, 3-15s)
-- Script generation with Gemini
-- YouTube Shorts auto-upload
-- **Auto Update** from GitHub Releases (Settings → Check for Update)
-- Online backend (no local processing)
-- Android app (Kotlin + Jetpack Compose)
-
-## Auto Update Feature
-- Settings-e "Check for Update" button
-- GitHub Releases theke latest version check kore
-- Naya version thakle APK download + install prompt
-- Manual download lagbe na
+- AI video generation with **Gemini Omni 1.2 Flash** (image-to-video + audio)
+- Android app connected to backend
+- **Auto Update** from GitHub Releases
+- Settings screen
+- Online backend (FastAPI)
 
 ## Tech Stack
-- **Android**: Kotlin, Jetpack Compose, Firebase Authentication
-- **Backend**: Python FastAPI on AWS / Render / Railway
-- **AI**: Google Gemini API (`gemini-omni-1.2-flash`)
-- **Upload**: YouTube Data API v3
-- **Storage**: Firebase Storage
-- **Database**: Firebase Firestore
-
-## Architecture
-```
-Android App 
-    ↓
-Backend API (Online)
-    ↓
-Gemini Omni (Image-to-Video)
-    ↓
-Final Video → YouTube Shorts Upload
-```
+- **Android**: Kotlin + Jetpack Compose
+- **Backend**: Python FastAPI
+- **AI**: Google Gemini Omni (`gemini-omni-1.2-flash`)
+- **Networking**: Retrofit
 
 ## Project Structure
 ```
 /
-├── android/
-│   └── app/src/main/
-│       ├── AndroidManifest.xml
-│       └── java/com/rizwan/aishorts/
-│           ├── MainActivity.kt
-│           ├── update/UpdateChecker.kt
-│           └── ui/
-│               ├── AppNavigation.kt
-│               ├── HomeScreen.kt
-│               ├── SettingsScreen.kt
-│               └── CreateVideoScreen.kt
+├── android/                 # Full Android project
+│   ├── build.gradle.kts
+│   ├── settings.gradle.kts
+│   └── app/
+│       ├── build.gradle.kts
+│       └── src/main/
+│           ├── AndroidManifest.xml
+│           └── java/com/rizwan/aishorts/
+│               ├── MainActivity.kt
+│               ├── network/ApiService.kt
+│               ├── update/UpdateChecker.kt
+│               └── ui/ (Home, Settings, CreateVideo)
 ├── backend/
 │   ├── main.py
 │   ├── gemini_video.py
 │   └── requirements.txt
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ## Status
-Gemini Omni video generation integrated in backend. Core structure ready.
+**Core app structure complete.**
 
-## Next Steps
-1. YouTube OAuth + upload
-2. Connect Android app to backend
-3. Complete UI flow
-4. Build & Release APK
+### How to use:
+1. Deploy backend (set `GEMINI_API_KEY`)
+2. Update backend URL in `CreateVideoScreen.kt`
+3. Open `android/` folder in Android Studio
+4. Build & run
+
+### Release:
+- Create GitHub Release with APK
+- App will auto-detect update from Settings
 
 ---
 **Repo**: https://github.com/Rizwanami2/ai-youtube-shorts-app
