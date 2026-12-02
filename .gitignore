@@ -1,0 +1,22 @@
+# Android
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Backend
+__pycache__/
+*.py[cod]
+.env
+venv/
+.venv/
+
+# APK
+*.apk
+*.aab
