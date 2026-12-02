@@ -109,7 +109,7 @@ Endpoints:
 This repository includes [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml):
 1. Push your commits to `main` (or trigger **Build Android APK** manually from the **Actions** tab).
 2. Download `ai-shorts-debug-apk` from the workflow run's **Artifacts** section.
-3. Pushing a tag like `v1.0.1` automatically publishes a GitHub Release with the `.apk` asset attached for the in-app auto-updater.
+3. Pushing a tag like `v1` or `v2` automatically publishes a GitHub Release with the `.apk` asset attached for the in-app auto-updater.
 
 ## 4. Updating the Backend URL in the App
 
@@ -126,11 +126,11 @@ You do **not** need to recompile the APK to change the backend URL:
 
 `UpdateChecker.kt` checks the GitHub Releases API:
 1. Opens `https://api.github.com/repos/Rizwanami2/ai-youtube-shorts-app/releases/latest`.
-2. Compares the release `tag_name` (e.g. `v1.0.1`) or an explicit `versionCode: N` line in release notes against the installed `BuildConfig.VERSION_NAME` / `BuildConfig.VERSION_CODE`.
+2. Compares the release `tag_name` (e.g. `v2`) or an explicit `versionCode: N` line in release notes against the installed `BuildConfig.VERSION_NAME` / `BuildConfig.VERSION_CODE`.
 3. If a newer version is available, it locates the `.apk` file in the release `assets` array.
 4. Checks `REQUEST_INSTALL_PACKAGES` permission (`canRequestPackageInstalls()`), prompts the user to enable **Install unknown apps** if needed, downloads the APK to `cacheDir/update.apk`, and launches Android's package installer safely via `FileProvider` (`${applicationId}.fileprovider`).
 
 To publish an update:
-1. Increment `versionCode` and `versionName` in `android/app/build.gradle.kts` (e.g. `versionCode = 2`, `versionName = "1.0.1"`).
-2. Build the signed APK.
-3. Create a GitHub Release tagged `v1.0.1` and attach the `.apk` file as a release asset.
+1. Increment `versionCode` and `versionName` in `android/app/build.gradle.kts` (e.g. `versionCode = 2`, `versionName = "v2"`).
+2. Build the signed APK (or push tag `v2` to let GitHub Actions build and attach the APK automatically).
+3. Create a GitHub Release tagged `v2` and attach the `.apk` file as a release asset.

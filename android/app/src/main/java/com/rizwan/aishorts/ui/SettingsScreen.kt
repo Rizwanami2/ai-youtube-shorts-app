@@ -181,8 +181,13 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.titleMedium
                     )
                     Spacer(modifier = Modifier.height(4.dp))
+                    val displayVersion = if (BuildConfig.VERSION_NAME.startsWith("v", ignoreCase = true)) {
+                        BuildConfig.VERSION_NAME
+                    } else {
+                        "v${BuildConfig.VERSION_NAME}"
+                    }
                     Text(
-                        text = "Current version: v${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})",
+                        text = "Current version: $displayVersion (code ${BuildConfig.VERSION_CODE})",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
