@@ -20,7 +20,7 @@ Android app for auto-generating AI videos using Google Gemini Omni (image-to-vid
 
 ## Tech Stack
 - **Android**: Kotlin, Jetpack Compose, Firebase Authentication
-- **Backend**: Python FastAPI (or Node.js) on AWS / Render / Railway
+- **Backend**: Python FastAPI on AWS / Render / Railway
 - **AI**: Google Gemini API (`gemini-omni-1.2-flash`)
 - **Upload**: YouTube Data API v3
 - **Storage**: Firebase Storage
@@ -41,22 +41,30 @@ Final Video → YouTube Shorts Upload
 ```
 /
 ├── android/
-│   └── app/src/main/java/com/rizwan/aishorts/
-│       ├── update/UpdateChecker.kt
-│       └── ui/SettingsScreen.kt
-├── backend/          # Coming
+│   └── app/src/main/
+│       ├── AndroidManifest.xml
+│       └── java/com/rizwan/aishorts/
+│           ├── MainActivity.kt
+│           ├── update/UpdateChecker.kt
+│           └── ui/
+│               ├── AppNavigation.kt
+│               ├── HomeScreen.kt
+│               ├── SettingsScreen.kt
+│               └── CreateVideoScreen.kt
+├── backend/
+│   └── main.py
 ├── README.md
 └── .gitignore
 ```
 
 ## Status
-Auto-update feature added. Core AI video generation next.
+Core Android structure + backend skeleton added. Auto-update ready.
 
 ## Next Steps
-1. Complete Android project setup
-2. Backend with Gemini Omni integration
-3. YouTube OAuth + upload
-4. Full automation flow
+1. Gemini Omni integration in backend
+2. YouTube OAuth + upload
+3. Complete UI flow
+4. Build & Release APK
 
 ---
 **Repo**: https://github.com/Rizwanami2/ai-youtube-shorts-app
